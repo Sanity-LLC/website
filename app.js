@@ -30,7 +30,7 @@ function enforceMaxLength(str, max) {
 }
 
 // Shared Supabase anonymous key (public, protected by RLS)
-var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVtYWR1dWhhd3FiY2R2dGltbmpvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ1MTAxMTAsImV4cCI6MjA3MDA4NjExMH0.4c5yRD8_gn9qbn483cbI7Pqukwhyei7e0evt8ELqWG0';
+var ANON_KEY = 'sb_publishable_XfBLeIHCauRwWz3-Zec0yA_jikedGRu'; // Supabase publishable key (public by design; replaced the legacy anon JWT 2026-12-21)
 
 // =============================================
 // SPA Navigation — fade transitions over mesh
