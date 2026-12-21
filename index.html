@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://emaduuhawqbcdvtimnjo.supabase.co; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://emaduuhawqbcdvtimnjo.supabase.co https://us.i.posthog.com; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Sanity</title>
@@ -145,7 +145,7 @@
                 <div class="page-inner legal-content">
                     <h1>Privacy Policy</h1>
                     <p class="legal-meta"><strong>Effective Date:</strong> March 18, 2026</p>
-                    <p class="legal-meta"><strong>Last Updated:</strong> August 11, 2026</p>
+                    <p class="legal-meta"><strong>Last Updated:</strong> December 21, 2026</p>
 
                     <div class="legal-summary">
                         <p><strong>The Short Version</strong></p>
@@ -282,7 +282,7 @@
                         <li><strong>No advertising identifiers (IDFA)</strong></li>
                         <li><strong>No device fingerprinting</strong></li>
                         <li><strong>No advertising or tracking cookies</strong> — neither the App nor the Website uses cookies for analytics or advertising. The only exception is a single functional cookie set during NFC gift-link redemption (if you ever redeem one), solely to prevent an accidental double-redemption — it is not used to track you.</li>
-                        <li><strong>No IP address logging for analytics purposes</strong> — however, IP addresses are temporarily logged for rate limiting and abuse prevention on our Website and public API endpoints (see Section 2.10)</li>
+                        <li><strong>No stored IP addresses for analytics</strong> — our analytics provider uses your IP address once to estimate an approximate location and then discards it (see Section 2.15). Separately, IP addresses are temporarily logged for rate limiting and abuse prevention on our Website and public API endpoints (see Section 2.10)</li>
                         <li><strong>No biometric data</strong></li>
                     </ul>
 
@@ -292,7 +292,7 @@
                     <strong>Why:</strong> To enforce rate limits and prevent abuse (e.g., spam submissions)</p>
                     <ul>
                         <li>Rate limit logs are <strong>automatically cleaned</strong> as part of each rate limit check. Entries older than the rate limit window (typically under 5 minutes) are deleted.</li>
-                        <li>We do <strong>not</strong> use IP addresses for analytics, tracking, identification, or any purpose other than rate limiting.</li>
+                        <li>The IP addresses in these rate limit logs are <strong>not</strong> used for analytics, tracking, identification, or any purpose other than rate limiting. (Separately, our analytics provider estimates an approximate location from your IP address and then discards it — see Section 2.15.)</li>
                         <li>IP addresses are <strong>not</strong> linked to your user account.</li>
                     </ul>
 
@@ -326,6 +326,29 @@
                         <li>This is a single timestamp and a version string. It contains no other personal information.</li>
                     </ul>
 
+                    <h3>2.14 Website Analytics</h3>
+                    <p><strong>What:</strong> When you visit the Website, we record which pages you view and for how long, the site that referred you (if any), general device and browser information (such as browser, operating system, device type, screen size, language, and time zone), and whether certain actions happened: tapping the Download link or a social media link, successfully submitting a city request or a support request, or the city dashboard failing to load.<br>
+                    <strong>When:</strong> As you browse the Website<br>
+                    <strong>Why:</strong> To understand how many people visit, how they find us, and whether the Website is working</p>
+                    <ul>
+                        <li><strong>No cookies, and nothing kept on your device.</strong> Website analytics do not set cookies and do not save anything in your browser's storage. A random identifier is created in the page's memory when the Website loads and is discarded when you close or reload it, so we do not recognize you from one visit to the next.</li>
+                        <li><strong>Never what you type.</strong> For a form submission we record only that it succeeded (and, for a support request, the category you picked from the list). The city, email address, phone number, and message you enter are never sent to our analytics — they go only where Section 2.5 describes.</li>
+                        <li><strong>No session replay, heatmaps, or scroll tracking</strong> on the Website, and no click tracking beyond the specific actions listed above.</li>
+                        <li><strong>Not linked to an account.</strong> Website analytics are never connected to your App account, your email address, or your activity in the App.</li>
+                        <li><strong>Privacy signals turn it off.</strong> If your browser sends a Global Privacy Control or Do Not Track signal, Website analytics do not load at all.</li>
+                        <li>Website analytics are processed by PostHog (see Section 4.2).</li>
+                    </ul>
+
+                    <h3>2.15 Approximate Location From Your IP Address</h3>
+                    <p><strong>What:</strong> An approximate location — city, region, postal code, and country, along with the approximate coordinates and time zone of that area — estimated from the IP address your device connects from<br>
+                    <strong>When:</strong> When the App or the Website sends an analytics event (Sections 2.4 and 2.14)<br>
+                    <strong>Why:</strong> To see where interest in Sanity is coming from, which helps us decide which cities to support next</p>
+                    <ul>
+                        <li>Our analytics provider, PostHog, receives your IP address as part of the connection, uses it once to estimate this location, and then <strong>discards it</strong>. The IP address itself is not stored with the event.</li>
+                        <li>This is an area-level estimate, not your precise location. It is separate from the optional device location described in Section 2.2, and it is made whether or not you grant location permission.</li>
+                        <li>Analytics events recorded before December 21, 2026 may still include the IP address they were sent from. We do not use it, and those older records are removed on the schedule in Section 6.</li>
+                    </ul>
+
                     <hr>
 
                     <h2>3. How We Use Your Data</h2>
@@ -343,6 +366,8 @@
                             <tr><td>Device info</td><td>Debug issues reported via feedback</td></tr>
                             <tr><td>Device integrity data</td><td>Prevent unauthorized access, protect proprietary data</td></tr>
                             <tr><td>IP addresses</td><td>Rate limiting and abuse prevention (automatically cleaned)</td></tr>
+                            <tr><td>Website analytics</td><td>Understand how many people visit the Website, how they find us, and whether it is working</td></tr>
+                            <tr><td>Approximate location (estimated from IP address)</td><td>See where interest is coming from and decide which cities to support next</td></tr>
                             <tr><td>Push notification tokens</td><td>Deliver inspection update notifications for establishments on your watchlist</td></tr>
                             <tr><td>Session replays (sampled)</td><td>Diagnose usability issues and crash conditions</td></tr>
                             <tr><td>Crash and error reports</td><td>Find and fix crashes and bugs</td></tr>
@@ -378,7 +403,7 @@
                             <tr><td><strong>RevenueCat</strong></td><td>Subscription status, purchase receipts</td><td>Subscription management (subscription events are synced to our database to enable features like trial-ending notifications)</td></tr>
                             <tr><td><strong>Apple</strong></td><td>Account info (Sign In with Apple), payment info (App Store purchases), map tiles, device attestation, push notification delivery (APNs)</td><td>Authentication, payments, maps, device integrity verification, notifications</td></tr>
                             <tr><td><strong>Google</strong></td><td>Account info (Google Sign-In)</td><td>Authentication</td></tr>
-                            <tr><td><strong>PostHog</strong></td><td>Anonymous device key, user ID (post-auth), in-app event metadata, sampled session replays (with text input masked), crash and error reports</td><td>Product analytics, onboarding funnel analysis, usability diagnostics, crash reporting (processed in PostHog Cloud, US region)</td></tr>
+                            <tr><td><strong>PostHog</strong></td><td>Anonymous device key, user ID (post-auth), in-app event metadata, sampled session replays (with text input masked), crash and error reports, Website page views and actions (no cookies, not linked to an account), and your IP address in transit (used once to estimate an approximate location, then discarded)</td><td>Product analytics, onboarding funnel analysis, usability diagnostics, crash reporting, Website analytics (processed in PostHog Cloud, US region)</td></tr>
                             <tr><td><strong>Resend</strong></td><td>Your email address and the contents of account emails we send you (confirmation and password-recovery codes)</td><td>Delivering account emails</td></tr>
                         </tbody>
                     </table>
@@ -435,6 +460,7 @@
                             <tr><td>Device integrity data</td><td>Until the app installation is no longer active or the key is revoked</td></tr>
                             <tr><td>Rate limit logs (IP addresses)</td><td>Automatically deleted after the rate limit window expires (typically under 5 minutes)</td></tr>
                             <tr><td>Usage events (PostHog)</td><td>Retained on PostHog Cloud for our analytics window. Deleted when you delete your account.</td></tr>
+                            <tr><td>Website analytics (PostHog)</td><td>Retained on PostHog Cloud for our analytics window, then auto-purged. Not linked to any account or stored identifier.</td></tr>
                             <tr><td>Session replays</td><td>Retained on PostHog Cloud for our analytics window, then auto-purged. Deleted on account deletion.</td></tr>
                             <tr><td>Crash and error reports</td><td>Retained on PostHog Cloud for our analytics window, then auto-purged. Deleted on account deletion.</td></tr>
                             <tr><td>Inspection update history</td><td>Retained while your account exists, including after you stop watching the establishment. Deleted when you delete your account.</td></tr>
@@ -471,6 +497,7 @@
 
                     <h3>7.5 Opt Out of Usage Tracking</h3>
                     <p>If you would like us to stop collecting usage events (onboarding events, establishment views, inspection views, search queries), session replays, and crash and error reports while continuing to use the App, contact us and we will disable tracking for your account.</p>
+                    <p>On the Website, analytics turn off automatically when your browser sends a Global Privacy Control or Do Not Track signal (see Section 2.14).</p>
 
                     <h3>7.6 Withdraw Consent</h3>
                     <p>You can withdraw consent for optional data collection (e.g., location) at any time through your device's Settings app. This does not affect data collected before withdrawal.</p>
@@ -496,15 +523,15 @@
                         <li><strong>Right to Correct:</strong> You can request correction of inaccurate personal data.</li>
                         <li><strong>Right to Opt Out of Sale or Sharing:</strong> We do <strong>not</strong> sell or share your personal information for advertising or cross-context behavioral targeting. There is nothing to opt out of.</li>
                         <li><strong>Right to Non-Discrimination:</strong> We will not discriminate against you for exercising your rights.</li>
-                        <li><strong>Global Privacy Control (GPC):</strong> We honor Global Privacy Control signals. Because we do not sell or share personal information for advertising purposes, no action is required on our end when we detect a GPC signal — but we want you to know we respect it.</li>
+                        <li><strong>Global Privacy Control (GPC):</strong> We honor Global Privacy Control signals. We do not sell or share personal information for advertising purposes, so there is no sale to opt you out of — and on the Website we go a step further: when your browser sends a GPC signal, Website analytics do not load at all (see Section 2.14).</li>
                         <li><strong>Shine the Light:</strong> We do not share personal information with third parties for their direct marketing purposes.</li>
                     </ul>
                     <p><strong>Categories of personal information collected</strong> (per CCPA definitions):</p>
                     <ul>
                         <li>Identifiers (email address, user ID, push notification device tokens — encrypted, app-specific, not used for tracking — and an anonymous per-install device key)</li>
-                        <li>Geolocation data (approximate, when permitted)</li>
-                        <li>Internet or electronic network activity (in-app usage events, sampled session replays, crash and error reports)</li>
-                        <li>Internet protocol (IP) address (temporarily, for rate limiting only)</li>
+                        <li>Geolocation data (approximate device location, when permitted; and an approximate area-level location estimated from your IP address)</li>
+                        <li>Internet or electronic network activity (in-app usage events, sampled session replays, crash and error reports, and Website page views and actions)</li>
+                        <li>Internet protocol (IP) address (temporarily, for rate limiting; and in transit to our analytics provider, which uses it to estimate an approximate location and then discards it)</li>
                         <li>Inferences (preferences you explicitly set — not inferences we draw)</li>
                     </ul>
                     <p><strong>Categories of personal information sold:</strong> None. Never.</p>
@@ -525,6 +552,7 @@
                             <tr><td>Watchlist, preferences, and personalization</td><td>Contract (core app functionality)</td></tr>
                             <tr><td>Location-based search</td><td>Consent (you grant permission via device settings)</td></tr>
                             <tr><td>Usage event tracking</td><td>Legitimate interest (improving the Service)</td></tr>
+                            <tr><td>Website analytics and approximate location estimated from IP address</td><td>Legitimate interest (understanding where interest is coming from and whether the Website works)</td></tr>
                             <tr><td>Session replay (sampled)</td><td>Legitimate interest (diagnosing usability and crashes)</td></tr>
                             <tr><td>Crash and error reporting</td><td>Legitimate interest (keeping the App working)</td></tr>
                             <tr><td>Account emails (confirmation and recovery codes)</td><td>Contract (necessary to provide the Service)</td></tr>
@@ -582,7 +610,7 @@
                     <h2>14. About the Data We Display</h2>
                     <p>A note about the restaurant inspection data in the App: this information comes from <strong>publicly available city health department records</strong>. We do not collect this data from restaurants directly, and restaurants do not provide us with any information. Our violation severity ratings and health status indicators are our own consumer-focused interpretation of public records — they are not endorsed by or affiliated with any government agency.</p>
 
-                    <p class="legal-footer">This Privacy Policy was last updated on August 11, 2026.</p>
+                    <p class="legal-footer">This Privacy Policy was last updated on December 21, 2026.</p>
                 </div>
             </section>
 
@@ -590,7 +618,7 @@
                 <div class="page-inner legal-content">
                     <h1>Terms of Service</h1>
                     <p class="legal-meta"><strong>Effective Date:</strong> March 18, 2026</p>
-                    <p class="legal-meta"><strong>Last Updated:</strong> August 11, 2026</p>
+                    <p class="legal-meta"><strong>Last Updated:</strong> December 21, 2026</p>
 
                     <hr>
 
@@ -735,6 +763,8 @@
                         <li><strong>Subscription status:</strong> Your current subscription state and expiration date, synced from Apple via RevenueCat.</li>
                         <li><strong>Form submissions:</strong> Feedback, feature requests, bug reports, city requests, and support requests you voluntarily submit, including the account email we automatically attach to in-app submissions and any contact information you provide.</li>
                         <li><strong>Device information:</strong> Basic device metadata submitted with forms and for troubleshooting.</li>
+                        <li><strong>Website analytics:</strong> Page views and a small set of actions on the Website, collected without cookies and not linked to any account.</li>
+                        <li><strong>Approximate location from IP address:</strong> An area-level estimate made by our analytics provider when the App or Website sends an analytics event. The IP address itself is discarded rather than stored.</li>
                     </ul>
 
                     <h3>9.2 How We Use Your Data</h3>
@@ -755,13 +785,13 @@
                     </ul>
 
                     <h3>9.4 Third-Party Services</h3>
-                    <p>The App uses the following third-party services that may process your data in accordance with their own privacy policies:</p>
+                    <p>The Service uses the following third-party services that may process your data in accordance with their own privacy policies:</p>
                     <ul>
                         <li><strong>Supabase</strong> — Database and authentication infrastructure</li>
                         <li><strong>RevenueCat</strong> — Subscription management</li>
                         <li><strong>Apple</strong> — Sign In with Apple, App Store payments, Apple Maps (geocoding and map display, subject to <a href="https://www.apple.com/legal/internet-services/maps/" target="_blank" rel="noopener">Apple Maps Terms of Use</a>), push notification delivery (APNs)</li>
                         <li><strong>Google</strong> — Google Sign-In</li>
-                        <li><strong>PostHog</strong> — Product analytics, sampled session replay (text input masked), and crash and error reporting (processed in PostHog Cloud US)</li>
+                        <li><strong>PostHog</strong> — Product analytics for the App and the Website, sampled session replay in the App (text input masked), and crash and error reporting (processed in PostHog Cloud US)</li>
                         <li><strong>Resend</strong> — Delivery of account emails (confirmation and password-recovery codes)</li>
                     </ul>
 
@@ -871,7 +901,7 @@
                         <li><strong>Email:</strong> <a href="mailto:support@sanity-app.com">support@sanity-app.com</a></li>
                     </ul>
 
-                    <p class="legal-footer">These Terms of Service were last updated on August 11, 2026.</p>
+                    <p class="legal-footer">These Terms of Service were last updated on December 21, 2026.</p>
                 </div>
             </section>
 
@@ -938,6 +968,7 @@
 
     </div>
 
-    <script src="app.js?v=6"></script>
+    <script src="analytics.js?v=1"></script>
+    <script src="app.js?v=7"></script>
 </body>
 </html>

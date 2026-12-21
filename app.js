@@ -1,6 +1,14 @@
 // =============================================
 // Shared utilities — v2
 // =============================================
+// Announce an outcome to analytics.js (which may be absent, blocked, or switched off
+// by the visitor's privacy signal — then nobody is listening and nothing happens).
+// Pass outcomes only: never what the visitor typed (no city, email, phone or message).
+function trackOutcome(name, props) {
+    try {
+        document.dispatchEvent(new CustomEvent('sanity:track', { detail: { name: name, props: props || {} } }));
+    } catch (e) { /* analytics must never break the page */ }
+}
 function escapeHtml(str) {
     var div = document.createElement('div');
     div.textContent = str;
@@ -552,8 +560,10 @@ var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
         })
         .catch(function (err) {
             var container = document.getElementById('city-dashboard');
-            var msg = err && err.name === 'AbortError' ? 'Request timed out.' : 'Unable to load city data.';
+            var timedOut = err && err.name === 'AbortError';
+            var msg = timedOut ? 'Request timed out.' : 'Unable to load city data.';
             container.innerHTML = '<p class="dashboard-loading">' + msg + '</p>';
+            trackOutcome('website_dashboard_load_failed', { reason: timedOut ? 'timeout' : 'error' });
         });
 })();
 
@@ -702,6 +712,7 @@ var openRequestModal;
             successCityText.textContent = "We'll consider adding " + cityRaw + " in a future update.";
             formView.style.display = 'none';
             successView.style.display = '';
+            trackOutcome('website_city_request_submitted');
             setTimeout(closeModal, 2000);
         })
         .catch(function () {
@@ -815,6 +826,7 @@ var openRequestModal;
             if (!res.ok) throw new Error('Request failed: ' + res.status);
             formView.style.display = 'none';
             successView.style.display = '';
+            trackOutcome('website_support_submitted', { category: category });
         })
         .catch(function () {
             submitBtn.textContent = 'Error — try again';
